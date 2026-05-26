@@ -1,0 +1,34 @@
+$ ibmcloud ce app create --name dealer-frontend --image us.icr.io/sn-labs-buyanzaya/dealer-frontend:v1 --registry-secret icr-secret --port 80
+Creating application 'dealer-frontend'...
+The Route is still being reconciled.
+Run 'ibmcloud ce application get -n dealer-frontend' to check the application status.
+OK
+
+$ ibmcloud ce app get -n dealer-frontend
+Getting application 'dealer-frontend'...
+OK
+
+Name:               dealer-frontend
+Status Summary:     Application deployed to completion successfully
+
+URL:                https://dealer-frontend.1a2b3c4d5e.us-south.codeengine.appdomain.cloud
+Cluster Local URL:  http://dealer-frontend.sn-labs-buyanzaya.svc.cluster.local
+
+Age:                1m
+Created:            2026-05-26T10:35:44Z
+
+Conditions:
+  Name                  OK    Age  Reason
+  ConfigurationsReady   true  48s
+  Ready                 true  43s
+  RoutesReady           true  43s
+
+Runtime:
+  Concurrency:    100
+  Maximum Scale:  10
+  Minimum Scale:  0
+  Timeout:        300
+
+Instances:
+  Name                                       Running  Status   Restarts  Age
+  dealer-frontend-00001-deployment-ghi789    1/1      Running  0         48s
